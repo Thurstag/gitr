@@ -1,0 +1,3 @@
+[submodule "third_party/zone"]
+	path = third_party/zone
+	url = https://github.com/Thurstag/zone.git
