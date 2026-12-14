@@ -28,6 +28,7 @@ end
 ---@class GhostsMetaTable : Ghosts
 local GhostsMetaTable = {
     store = function (self, ghost)
+        -- Reuse the same key for the same ghost
         local id = ghost.driver_name .. "/" .. ghost.car_id .. "/" .. ghost.lap_time_ms
         local key = self[id]
         if key ~= nil then
@@ -822,7 +823,7 @@ local function display_ghost(sim, player_car_state)
         ghost_car:update_brake_lights(telemetry_frame ~= nil and telemetry_frame.brake > 0)
     end
 
-    local active_lights = sim.timeHours < 10 or sim.timeHours > 19
+    local active_lights = ac.getSunAngle() >= 80
     ghost_car:update_light_sources(active_lights, lap_time_delta_ms)
     ghost_car:update_lights(active_lights)
 end
