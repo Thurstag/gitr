@@ -101,20 +101,20 @@ local function save_ghost(path)
         file = io.open(path, "rb")
         if file == nil then
             log("failed to open the ghost file: " .. path)
-            return
+            return nil
         end
         local written, err = pcall(function() do_on_ghost_file_replay_blob(WRITE, key, file:read("*a")) end)
         file:close()
 
         if !written then
             log("failed to save the ghost file in the replay file (cause: " .. err .. ")")
-            return
+            return nil
         end
 
         return key
     end)
 
-    if saved then
+    if saved and key ~= nil then
         CurrentGhostStream().key = key
         log(ghost_or_error.car_id .. " saved in replay (id: " .. key .. ")")
     end
